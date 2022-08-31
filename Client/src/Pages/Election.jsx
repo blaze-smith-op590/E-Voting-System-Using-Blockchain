@@ -27,14 +27,14 @@ const Election = () => {
     <div style={{ paddingBottom: 25 }}>
       <Toolbar>
         <Grid container pt={3} spacing={2}>
-          <Grid container xs={12} justifyContent="center" alignItems="center">
+          <Grid container justifyContent="center" alignItems="center">
             <Typography variant="h3" style={style.pageTitle}>
               Elections
             </Typography>
           </Grid>
           {data.map((item, index) => {
             return (
-              <Grid item xs={4}>
+              <Grid item xs={6} md={4} key={index}>
                 <CardLayout
                   index={index}
                   title={item.name}
