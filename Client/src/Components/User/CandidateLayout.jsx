@@ -8,39 +8,15 @@ import Typography from "@mui/material/Typography";
 import { Avatar } from "@mui/material";
 import axios from "axios";
 import { TransactionContext } from "../../context/TransactionContext";
+import { stringToAv, stringToColor } from "../../Data/Methods";
 
 const CandidateLayout = (props) => {
-  const { connectWallet, currentAccount, sendTransaction } =
-    useContext(TransactionContext);
-  const index = props.index;
+  const { connectWallet, sendTransaction } = useContext(TransactionContext);
   const [data, setData] = useState("");
 
   const handleClick = (id) => {
     connectWallet();
     sendTransaction(props.id, id);
-  };
-
-  const stringToColor = (string) => {
-    let hash = 0;
-    let i;
-
-    for (i = 0; i < string.length; i += 1) {
-      hash = string.charCodeAt(i) + ((hash << 5) - hash);
-    }
-
-    let color = "#";
-
-    for (i = 0; i < 3; i += 1) {
-      const value = (hash >> (i * 8)) & 0xff;
-      color += `00${value.toString(16)}`.slice(-2);
-    }
-
-    return color;
-  };
-
-  const stringToAv = (fname, lname) => {
-    let n = fname[0] + lname[0];
-    return n;
   };
 
   useEffect(() => {
@@ -53,6 +29,7 @@ const CandidateLayout = (props) => {
     }
     connectWallet();
     getData();
+    // eslint-disable-next-line
   }, [props.username]);
 
   return (
