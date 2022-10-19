@@ -4,8 +4,9 @@ import { Grid, Toolbar, Typography } from "@mui/material";
 import CandidateLayout from "../Components/User/CandidateLayout";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { serverLink } from "../Data/Variables";
 
-const ViewElection = (props) => {
+const ViewElection = () => {
   const { id } = useParams();
   const style = {
     pageTitle: {
@@ -18,9 +19,10 @@ const ViewElection = (props) => {
 
   useEffect(() => {
     async function getData() {
-      let res = await axios.get("http://localhost:1322/api/auth/elections");
+      let link = serverLink + "election/" + id;
+      let res = await axios.get(link);
       let users = res.data;
-      setData(users[id]);
+      setData(users);
     }
     getData();
   }, [id]);

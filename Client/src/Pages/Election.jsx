@@ -3,6 +3,7 @@ import React from "react";
 import CardLayout from "../Components/User/CardLayout";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { serverLink } from "../Data/Variables";
 
 const Election = () => {
   const style = {
@@ -16,7 +17,7 @@ const Election = () => {
 
   useEffect(() => {
     async function getData() {
-      let res = await axios.get("http://localhost:1322/api/auth/elections");
+      let res = await axios.get(serverLink + "voting/elections");
       let users = res.data;
       setData(users);
     }
@@ -40,6 +41,7 @@ const Election = () => {
                   title={item.name}
                   candidates={item.candidates}
                   election={item._id}
+                  link={item._id}
                 />
               </Grid>
             );
